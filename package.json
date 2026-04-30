@@ -1,0 +1,20 @@
+{
+  "name": "ai-campaign-orchestrator",
+  "version": "1.0.0",
+  "private": false,
+  "description": "An AI campaign planning engine for turning business goals into multi-channel execution plans.",
+  "scripts": {
+    "test": "node tests/orchestrator.test.js"
+  },
+  "keywords": [
+    "ai",
+    "campaign-planning",
+    "automation",
+    "product-strategy"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
+
