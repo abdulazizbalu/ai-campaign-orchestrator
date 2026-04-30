@@ -10,12 +10,32 @@
     <main class="workspace">
       <section class="hero">
         <p class="eyebrow">AI Campaign Orchestrator</p>
-        <h1>One goal. Four channels. A campaign plan in seconds.</h1>
+        <h1>One goal. A full campaign system in seconds.</h1>
         <p>Built for the kind of work where AI, full-stack product thinking, and media strategy meet.</p>
+      </section>
+      <section class="planner">
+        <form id="campaign-form">
+          <label>Goal<input id="goal" value="Launch an AI automation service" /></label>
+          <label>Audience<input id="audience" value="small business owners" /></label>
+          <label>Offer<input id="offer" value="save five hours per week with practical automation" /></label>
+          <label>Timeline<input id="timeline" type="number" min="7" value="14" /></label>
+          <button>Generate Plan</button>
+        </form>
       </section>
       <section class="grid">
         <article class="brief" id="brief"></article>
         <article class="tasks" id="tasks"></article>
+      </section>
+      <section class="grid lower">
+        <article class="prompts" id="prompts"></article>
+        <article class="export">
+          <span>Export</span>
+          <div class="actions">
+            <button id="copy-json" type="button">Copy JSON</button>
+            <button id="copy-md" type="button">Copy Markdown</button>
+          </div>
+          <pre id="export-preview"></pre>
+        </article>
       </section>
     </main>
     <script src="./app.js"></script>

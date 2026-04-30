@@ -1,0 +1,27 @@
+<svg width="1200" height="680" viewBox="0 0 1200 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="680" rx="28" fill="#F8FAFC"/>
+  <circle cx="150" cy="70" r="220" fill="#4F46E5" fill-opacity="0.14"/>
+  <circle cx="1050" cy="610" r="260" fill="#F59E0B" fill-opacity="0.18"/>
+  <text x="70" y="95" fill="#4F46E5" font-family="Arial" font-size="24" font-weight="700">AI CAMPAIGN ORCHESTRATOR</text>
+  <text x="70" y="165" fill="#111827" font-family="Arial" font-size="58" font-weight="800">One goal. Full campaign system.</text>
+  <rect x="70" y="220" width="1060" height="86" rx="16" fill="white" stroke="#D1D5DB"/>
+  <rect x="95" y="245" width="270" height="36" rx="8" fill="#EEF2FF"/>
+  <rect x="385" y="245" width="250" height="36" rx="8" fill="#EEF2FF"/>
+  <rect x="655" y="245" width="265" height="36" rx="8" fill="#EEF2FF"/>
+  <rect x="945" y="245" width="150" height="36" rx="8" fill="#4F46E5"/>
+  <text x="982" y="269" fill="white" font-family="Arial" font-size="15" font-weight="700">Generate</text>
+  <rect x="70" y="340" width="400" height="250" rx="18" fill="white" stroke="#D1D5DB"/>
+  <text x="100" y="385" fill="#4F46E5" font-family="Arial" font-size="18" font-weight="800">CAMPAIGN BRIEF</text>
+  <text x="100" y="435" fill="#111827" font-family="Arial" font-size="34" font-weight="800">Launch AI automation</text>
+  <text x="100" y="480" fill="#4B5563" font-family="Arial" font-size="22">Audience: small business owners</text>
+  <text x="100" y="522" fill="#4B5563" font-family="Arial" font-size="22">Offer: save 5 hours per week</text>
+  <text x="100" y="565" fill="#D97706" font-family="Arial" font-size="54" font-weight="800">16</text>
+  <text x="180" y="553" fill="#6B7280" font-family="Arial" font-size="18">AI-ready tasks</text>
+  <rect x="500" y="340" width="630" height="250" rx="18" fill="white" stroke="#D1D5DB"/>
+  <text x="530" y="385" fill="#4F46E5" font-family="Arial" font-size="18" font-weight="800">EXECUTION TIMELINE</text>
+  <g font-family="Arial" font-size="20" font-weight="700" fill="#111827">
+    <rect x="530" y="415" width="44" height="44" rx="10" fill="#4F46E5"/><text x="543" y="444" fill="white">01</text><text x="595" y="444">YouTube: strategy task</text>
+    <rect x="530" y="475" width="44" height="44" rx="10" fill="#4F46E5"/><text x="543" y="504" fill="white">02</text><text x="595" y="504">YouTube: production task</text>
+    <rect x="530" y="535" width="44" height="44" rx="10" fill="#4F46E5"/><text x="543" y="564" fill="white">03</text><text x="595" y="564">Short-form: distribution task</text>
+  </g>
+</svg>

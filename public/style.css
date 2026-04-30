@@ -44,14 +44,66 @@ h1 {
   line-height: 1.6;
 }
 
+.planner {
+  margin-bottom: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 8px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 52px rgba(17, 24, 39, 0.09);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.2fr 120px 150px;
+  gap: 12px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #4b5563;
+  font-weight: 800;
+}
+
+input,
+button {
+  width: 100%;
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: inherit;
+}
+
+button {
+  color: #ffffff;
+  background: #4f46e5;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover {
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.24);
+  transform: translateY(-1px);
+}
+
 .grid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 18px;
 }
 
+.lower {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 18px;
+}
+
 .brief,
-.tasks {
+.tasks,
+.prompts,
+.export {
   border: 1px solid rgba(17, 24, 39, 0.12);
   border-radius: 8px;
   padding: 24px;
@@ -116,6 +168,39 @@ h1 {
   display: block;
 }
 
+.prompt-card {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+}
+
+.prompt-card:last-child {
+  border-bottom: 0;
+}
+
+.prompt-card p {
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+pre {
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+  border-radius: 8px;
+  padding: 16px;
+  color: #e5e7eb;
+  background: #111827;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -133,6 +218,10 @@ h1 {
   }
 
   .grid {
+    grid-template-columns: 1fr;
+  }
+
+  form {
     grid-template-columns: 1fr;
   }
 }
