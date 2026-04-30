@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  color: #191919;
+  background: #f8fafc;
+}
+
+.workspace {
+  min-height: 100vh;
+  padding: 40px;
+  background:
+    linear-gradient(135deg, rgba(79, 70, 229, 0.14), transparent 36%),
+    linear-gradient(315deg, rgba(245, 158, 11, 0.18), transparent 36%);
+}
+
+.hero {
+  max-width: 980px;
+  margin-bottom: 26px;
+}
+
+.eyebrow,
+.grid span {
+  margin: 0 0 10px;
+  color: #4f46e5;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 980px;
+  margin: 0;
+  font-size: clamp(40px, 6vw, 82px);
+  line-height: 0.96;
+}
+
+.hero p {
+  max-width: 680px;
+  color: #4b5563;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 18px;
+}
+
+.brief,
+.tasks {
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 8px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 52px rgba(17, 24, 39, 0.09);
+}
+
+.brief h2 {
+  margin: 0 0 16px;
+  font-size: 32px;
+}
+
+.brief p {
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.metric b {
+  color: #d97706;
+  font-size: 58px;
+  line-height: 1;
+}
+
+.metric small,
+.task small {
+  color: #6b7280;
+}
+
+.task {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  animation: fade 500ms ease both;
+}
+
+.task:last-child {
+  border-bottom: 0;
+}
+
+.task i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #4f46e5;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.task strong {
+  display: block;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    padding: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
