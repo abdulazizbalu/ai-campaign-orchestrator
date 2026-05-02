@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createCampaignPlan, exportMarkdown, summarizeWorkload } = require("../src/orchestrator");
+const { createCampaignPlan, createProviderConfig, exportMarkdown, summarizeWorkload } = require("../src/orchestrator");
 
 test("createCampaignPlan creates a complete task system", () => {
   const plan = createCampaignPlan({
@@ -13,6 +13,8 @@ test("createCampaignPlan creates a complete task system", () => {
   assert.equal(summarizeWorkload(plan).youtube, 4);
   assert.equal(plan.promptPack.length, 2);
   assert.equal(plan.risks.length, 2);
+  assert.equal(plan.roadmap.length, 4);
+  assert.equal(plan.provider.name, "mock");
   assert.match(plan.tasks[0].prompt, /Launch an AI automation service/);
 });
 
@@ -30,5 +32,15 @@ test("exportMarkdown creates an execution brief", () => {
   const markdown = exportMarkdown(plan);
 
   assert.match(markdown, /# Launch a creator analytics product/);
+  assert.match(markdown, /Provider: mock/);
   assert.match(markdown, /Review Gates/);
+});
+
+test("createProviderConfig supports API-ready provider modes", () => {
+  assert.deepEqual(createProviderConfig({ name: "openai", model: "gpt-4.1-mini" }), {
+    name: "openai",
+    model: "gpt-4.1-mini",
+    mode: "api-ready",
+    env: ["OPENAI_API_KEY"]
+  });
 });

@@ -27,6 +27,7 @@ const playbook = {
 
 const stages = ["strategy", "production", "distribution", "review"];
 let activePlan;
+let savedCampaigns = JSON.parse(localStorage.getItem("campaigns") || "[]");
 
 function createPlan(input) {
   const channels = Object.keys(playbook);
@@ -48,6 +49,8 @@ function createPlan(input) {
 
   return {
     brief,
+    id: brief.goal.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+    provider: createProviderConfig(document.querySelector("#provider").value),
     channels,
     tasks,
     promptPack: channels.map((channel) => ({
@@ -60,7 +63,21 @@ function createPlan(input) {
       "Offer is clear in five seconds",
       "One measurable action per asset",
       "Human review before publishing"
+    ],
+    roadmap: [
+      { day: 1, milestone: "Campaign brief locked", owner: "strategy" },
+      { day: 2, milestone: `${channels.length} channel angles drafted`, owner: "content" },
+      { day: Math.ceil(brief.timelineDays / 2), milestone: "Assets reviewed and scheduled", owner: "ops" },
+      { day: brief.timelineDays, milestone: "Launch report and next experiment", owner: "analytics" }
     ]
+  };
+}
+
+function createProviderConfig(name) {
+  return {
+    name,
+    mode: name === "mock" ? "offline-safe" : "api-ready",
+    env: name === "mock" ? "none" : `${name.toUpperCase()}_API_KEY`
   };
 }
 
@@ -83,22 +100,28 @@ function exportMarkdown(plan) {
     `Audience: ${plan.brief.audience}`,
     `Offer: ${plan.brief.offer}`,
     `Timeline: ${plan.brief.timelineDays} days`,
+    `Provider: ${plan.provider.name} (${plan.provider.mode})`,
     "",
     "## Tasks",
     ...plan.tasks.map((task) => `- [ ] ${task.title}: ${task.prompt}`),
     "",
     "## Review Gates",
-    ...plan.reviewGates.map((gate) => `- ${gate}`)
+    ...plan.reviewGates.map((gate) => `- ${gate}`),
+    "",
+    "## Roadmap",
+    ...plan.roadmap.map((item) => `- Day ${item.day}: ${item.milestone} (${item.owner})`)
   ].join("\n");
 }
 
 function render(plan) {
   activePlan = plan;
+  persistCampaign(plan);
   document.querySelector("#brief").innerHTML = `
     <span>Campaign brief</span>
     <h2>${plan.brief.goal}</h2>
     <p>Audience: ${plan.brief.audience}</p>
     <p>Offer: ${plan.brief.offer}</p>
+    <p>Provider: ${plan.provider.name} / ${plan.provider.mode}</p>
     <div class="metric"><b>${plan.tasks.length}</b><small>AI-ready tasks</small></div>
   `;
 
@@ -125,7 +148,51 @@ function render(plan) {
     `).join("")}
   `;
 
+  document.querySelector("#roadmap").innerHTML = `
+    <span>Launch roadmap</span>
+    ${plan.roadmap.map((item) => `
+      <div class="task">
+        <i>${item.day}</i>
+        <div>
+          <strong>${item.milestone}</strong>
+          <small>${item.owner}</small>
+        </div>
+      </div>
+    `).join("")}
+  `;
+
   document.querySelector("#export-preview").textContent = exportMarkdown(plan);
+  renderLibrary();
+  renderSummary();
+}
+
+function persistCampaign(plan) {
+  savedCampaigns = [plan, ...savedCampaigns.filter((item) => item.id !== plan.id)].slice(0, 5);
+  localStorage.setItem("campaigns", JSON.stringify(savedCampaigns));
+}
+
+function renderLibrary() {
+  document.querySelector("#campaign-list").innerHTML = savedCampaigns.map((campaign) => `
+    <button class="saved" type="button" data-id="${campaign.id}">
+      <strong>${campaign.brief.goal}</strong>
+      <span>${campaign.channels.length} channels / ${campaign.tasks.length} tasks</span>
+    </button>
+  `).join("");
+
+  document.querySelectorAll(".saved").forEach((button) => {
+    button.addEventListener("click", () => {
+      const campaign = savedCampaigns.find((item) => item.id === button.dataset.id);
+      if (campaign) render(campaign);
+    });
+  });
+}
+
+function renderSummary() {
+  document.querySelector("#summary").innerHTML = `
+    <span>Workspace health</span>
+    <strong>${savedCampaigns.length} saved campaigns</strong>
+    <p>${activePlan.tasks.length} generated tasks / ${activePlan.reviewGates.length} review gates / ${activePlan.roadmap.length} milestones</p>
+  `;
 }
 
 function readForm() {

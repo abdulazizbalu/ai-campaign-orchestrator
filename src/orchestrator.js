@@ -34,6 +34,7 @@ const CHANNEL_PLAYBOOK = {
 };
 
 const STAGES = ["strategy", "production", "distribution", "review"];
+const PROVIDERS = ["mock", "openai", "anthropic"];
 
 function createCampaignBrief(input) {
   const goal = String(input.goal || "").trim();
@@ -55,13 +56,16 @@ function createCampaignBrief(input) {
 function createCampaignPlan(input) {
   const brief = createCampaignBrief(input);
   const channels = normalizeChannels(input.channels);
+  const provider = createProviderConfig(input.provider);
 
   const tasks = channels.flatMap((channel) => createChannelTasks(channel, brief));
 
   return {
+    id: input.id || createCampaignId(brief.goal),
     brief,
     timelineDays: Math.max(Number(input.timelineDays || 14), 7),
     channels,
+    provider,
     tasks,
     promptPack: createPromptPack(brief, channels),
     risks: createRiskRegister(brief, channels),
@@ -71,7 +75,27 @@ function createCampaignPlan(input) {
       "Every asset has one measurable action",
       "AI-generated copy is reviewed by a human",
       "The campaign has one main story across every channel"
-    ]
+    ],
+    roadmap: createRoadmap(channels, Math.max(Number(input.timelineDays || 14), 7)),
+    createdAt: input.createdAt || new Date().toISOString()
+  };
+}
+
+function createCampaignId(goal) {
+  return String(goal || "campaign")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 48) || "campaign";
+}
+
+function createProviderConfig(provider = {}) {
+  const name = String(provider.name || "mock").toLowerCase();
+  return {
+    name: PROVIDERS.includes(name) ? name : "mock",
+    model: provider.model || (name === "mock" ? "local-strategy-simulator" : "provider-default"),
+    mode: name === "mock" ? "offline-safe" : "api-ready",
+    env: name === "mock" ? [] : [`${name.toUpperCase()}_API_KEY`]
   };
 }
 
@@ -151,6 +175,16 @@ function createRiskRegister(brief, channels) {
   ];
 }
 
+function createRoadmap(channels, timelineDays) {
+  const midpoint = Math.ceil(timelineDays / 2);
+  return [
+    { day: 1, milestone: "Campaign brief locked", owner: "strategy" },
+    { day: 2, milestone: `${channels.length} channel angles drafted`, owner: "content" },
+    { day: midpoint, milestone: "Assets reviewed and scheduled", owner: "ops" },
+    { day: timelineDays, milestone: "Launch report and next experiment", owner: "analytics" }
+  ];
+}
+
 function summarizeWorkload(plan) {
   return plan.tasks.reduce((acc, task) => {
     acc[task.channel] = (acc[task.channel] || 0) + 1;
@@ -169,20 +203,26 @@ function exportMarkdown(plan) {
     `Audience: ${plan.brief.audience}`,
     `Offer: ${plan.brief.offer}`,
     `Timeline: ${plan.timelineDays} days`,
+    `Provider: ${plan.provider.name} (${plan.provider.mode})`,
     "",
     "## Tasks",
     taskList,
     "",
     "## Review Gates",
-    ...plan.reviewGates.map((gate) => `- ${gate}`)
+    ...plan.reviewGates.map((gate) => `- ${gate}`),
+    "",
+    "## Roadmap",
+    ...plan.roadmap.map((item) => `- Day ${item.day}: ${item.milestone} (${item.owner})`)
   ].join("\n");
 }
 
 module.exports = {
   CHANNEL_PLAYBOOK,
+  createCampaignId,
   createCampaignBrief,
   createCampaignPlan,
   createPromptPack,
+  createProviderConfig,
   exportMarkdown,
   summarizeWorkload
 };

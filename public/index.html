@@ -9,10 +9,24 @@
   </head>
   <body>
     <main class="workspace">
+      <header class="topbar">
+        <strong>CampaignOS</strong>
+        <span>Mock auth: balu@ai.studio</span>
+      </header>
       <section class="hero">
-        <p class="eyebrow">AI Campaign Orchestrator</p>
-        <h1>One goal. A full campaign system in seconds.</h1>
-        <p>Built for the kind of work where AI, full-stack product thinking, and media strategy meet.</p>
+        <div>
+          <p class="eyebrow">AI Campaign Orchestrator</p>
+          <h1>One goal. A full campaign system in seconds.</h1>
+          <p>Mini-SaaS demo with campaign library, provider mode, prompt packs, roadmap, review gates, and export.</p>
+        </div>
+        <aside class="mode">
+          <span>Provider mode</span>
+          <select id="provider">
+            <option value="mock">Mock / offline safe</option>
+            <option value="openai">OpenAI-ready</option>
+            <option value="anthropic">Anthropic-ready</option>
+          </select>
+        </aside>
       </section>
       <section class="planner">
         <form id="campaign-form">
@@ -23,12 +37,20 @@
           <button>Generate Plan</button>
         </form>
       </section>
+      <section class="library">
+        <div>
+          <p class="eyebrow">Campaign library</p>
+          <div id="campaign-list"></div>
+        </div>
+        <div class="summary" id="summary"></div>
+      </section>
       <section class="grid">
         <article class="brief" id="brief"></article>
         <article class="tasks" id="tasks"></article>
       </section>
       <section class="grid lower">
         <article class="prompts" id="prompts"></article>
+        <article class="roadmap" id="roadmap"></article>
         <article class="export">
           <span>Export</span>
           <div class="actions">
